@@ -1,0 +1,20 @@
+# VS Code extensions installed by install.ps1 (one per line, # = comment)
+angular.ng-template
+anthropic.claude-code
+cardinal90.multi-cursor-case-preserve
+christian-kohler.path-intellisense
+codezombiech.gitignore
+cyrilletuzi.angular-schematics
+dbaeumer.vscode-eslint
+editorconfig.editorconfig
+esbenp.prettier-vscode
+johnpapa.angular2
+miguelsolorio.symbols
+ms-playwright.playwright
+ms-vscode.cmake-tools
+ms-vscode.cpp-devtools
+ms-vscode.cpptools
+ms-vscode.cpptools-extension-pack
+usernamehw.errorlens
+vitest.explorer
+zignd.html-css-class-completion

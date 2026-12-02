@@ -1,0 +1,110 @@
+{
+  // ───────── General ─────────
+  "workbench.startupEditor": "none",
+  "explorer.compactFolders": false,
+  "editor.mouseWheelZoom": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "terminal.integrated.mouseWheelZoom": true,
+  "workbench.iconTheme": "symbols",
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+  },
+  "editor.minimap.enabled": false,
+  "editor.wordWrap": "on",
+  "workbench.preferredLightColorTheme": "Wa Light",
+  "workbench.preferredDarkColorTheme": "Wa Dark",
+  "workbench.colorTheme": "Wa Dark",
+
+  // ───────── Font: IBM Plex Mono (JetBrains Mono as fallback for the prompt symbols) ─────────
+  "editor.fontFamily": "'IBM Plex Mono', 'JetBrains Mono', Consolas, monospace",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 14,
+  "editor.lineHeight": 1.5,
+  "terminal.integrated.fontFamily": "'IBM Plex Mono', 'JetBrains Mono', Consolas, monospace",
+
+  // ───────── Team-grade defaults ─────────
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit",
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.autoSave": "onFocusChange",
+  "editor.rulers": [80],
+  "editor.stickyScroll.enabled": false,
+  // Uncolored brackets (like JetBrains)
+  "editor.bracketPairColorization.enabled": false,
+  "editor.linkedEditing": true,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "diffEditor.ignoreTrimWhitespace": false,
+  "git.autofetch": true,
+  "git.pruneOnFetch": true,
+  // Markdown: two trailing spaces mean a line break, keep them
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false,
+  },
+  // C/C++: Prettier cannot format them
+  "[cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+  },
+  "[c]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+  },
+
+  // ───────── Clean, JetBrains-like interface ─────────
+  // Title bar: menus under ≡, title "project — branch"
+  "window.menuBarVisibility": "compact",
+  "window.commandCenter": false,
+  "window.title": "${rootName}${separator}${activeRepositoryBranchName}",
+  "workbench.layoutControl.enabled": false,
+  "workbench.editor.editorActionsLocation": "titleBar",
+  // Tabs and navigation
+  "workbench.editor.tabHeight": "compact",
+  "breadcrumbs.enabled": false,
+  "workbench.tree.indent": 12,
+  "workbench.tree.renderIndentGuides": "always",
+  "editor.codeLens": false,
+  "editor.lightbulb.enabled": "off",
+  "editor.showFoldingControls": "mouseover",
+  "editor.overviewRulerBorder": false,
+  "editor.hideCursorInOverviewRuler": true,
+  "editor.scrollbar.verticalScrollbarSize": 10,
+  "editor.scrollbar.horizontalScrollbarSize": 10,
+  "editor.padding.top": 6,
+  "workbench.editor.empty.hint": "hidden",
+  "workbench.tips.enabled": false,
+  // Copilot AI hidden (Copilot is disabled)
+  "chat.disableAIFeatures": true,
+  // Smoother cursor and scrolling
+  "editor.cursorWidth": 2,
+  "editor.cursorBlinking": "phase",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+  "workbench.list.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true,
+  // Explorer: files of the same Angular component nested under the .ts
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "*.ts": "${capture}.js, ${capture}.html, ${capture}.scss, ${capture}.css, ${capture}.spec.ts",
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, .npmrc",
+    "tsconfig.json": "tsconfig.*.json",
+    "angular.json": ".editorconfig, .prettierrc*, .prettierignore, eslint.config.*, .eslintrc*",
+  },
+  "workbench.activityBar.location": "top",
+  "window.density.layout": "compact",
+  "editor.renderLineHighlight": "none",
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.bracketPairsHorizontal": false,
+  "workbench.panel.showLabels": false,
+  "terminal.integrated.fontSize": 16,
+  "workbench.browser.searchEngine": "google",
+  "workbench.browser.openLocalhostLinks": false,
+  "terminal.integrated.tabs.enabled": false,
+}

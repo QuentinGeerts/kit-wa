@@ -1,0 +1,55 @@
+{
+  "scheme": {
+    "name": "Wa",
+    "background": "#1C1B22",
+    "foreground": "#E8DCC6",
+    "cursorColor": "#F596AA",
+    "selectionBackground": "#3A3A44",
+    "black": "#2A2930",
+    "red": "#EB6E4B",
+    "green": "#9CBB5C",
+    "yellow": "#E6B422",
+    "blue": "#6C8CD5",
+    "purple": "#A59ACA",
+    "cyan": "#48A6B8",
+    "white": "#E8DCC6",
+    "brightBlack": "#828282",
+    "brightRed": "#F08A6C",
+    "brightGreen": "#B5CC7A",
+    "brightYellow": "#F8C750",
+    "brightBlue": "#8EA8E0",
+    "brightPurple": "#C3B6E3",
+    "brightCyan": "#6CC4D2",
+    "brightWhite": "#FAF6EE"
+  },
+  "theme": {
+    "name": "Wa",
+    "window": {
+      "applicationTheme": "dark",
+      "useMica": false
+    },
+    "tabRow": {
+      "background": "#16151BFF",
+      "unfocusedBackground": "#16151BFF"
+    },
+    "tab": {
+      "background": "#1C1B22FF",
+      "unfocusedBackground": "#16151BFF",
+      "showCloseButton": "hover"
+    }
+  },
+  "profile": {
+    "commandline": "pwsh.exe -NoLogo",
+    "icon": "🌸",
+    "colorScheme": "Wa",
+    "font": {
+      "face": "IBM Plex Mono, JetBrains Mono",
+      "size": 12,
+      "cellHeight": "1.25"
+    },
+    "cursorShape": "bar",
+    "padding": "16, 12",
+    "opacity": 94,
+    "useAcrylic": true
+  }
+}
