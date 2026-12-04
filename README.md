@@ -8,7 +8,7 @@ sumi-ink backgrounds, washi-paper text, cherry-blossom accents. One script sets 
 | **Fonts** | IBM Plex Mono (main) and JetBrains Mono (fallback for the prompt symbols) |
 | **VS Code** | *Wa Dark* and *Wa Light* themes, settings (clean JetBrains-like layout), extensions |
 | **Windows Terminal** | *Wa* color scheme and window theme, PowerShell 7 profile (font, acrylic, 🌸 icon) |
-| **PowerShell** | Two-line prompt with Git status and command duration, greeting with weather, colored `ls` (messages in French) |
+| **PowerShell** | Two-line prompt with Git status and command duration, greeting with weather, colored `ls` (messages in French), suggestion list under the line, Tab completion for the `claude` command (Claude Code) |
 
 ## Palette
 
@@ -66,14 +66,28 @@ VS Code then only gets the Wa theme; fonts, Windows Terminal and the PowerShell 
 | `-SkipVSCode` | leave VS Code alone |
 | `-SkipExtensions` | copy the VS Code settings but install neither the theme nor the extensions |
 | `-SkipTerminal` | leave Windows Terminal alone |
-| `-SkipProfile` | do not copy the PowerShell profile |
+| `-SkipProfile` | do not copy the PowerShell profile, its modules nor CompletionPredictor |
 
 ### What the installer does
 
 1. **Fonts**: copies the `.ttf` files to `%LOCALAPPDATA%\Microsoft\Windows\Fonts` and registers them for the current user.
 2. **VS Code**: installs `vscode\wa-1.0.0.vsix` and the extensions listed in `vscode\extensions.txt`, then copies `vscode\settings.json`.
 3. **Windows Terminal**: adds (or replaces) the *Wa* color scheme and window theme, applies the profile settings from `terminal\wa.json` to the PowerShell 7 profile and makes it the default. The rest of your Terminal configuration is kept.
-4. **PowerShell**: copies the profile to `$PROFILE`.
+4. **PowerShell**: copies the profile to `$PROFILE` and the modules of `powershell\Modules\` next to it (`Documents\PowerShell\Modules`), then installs [CompletionPredictor](https://github.com/PowerShell/CompletionPredictor) from the PowerShell Gallery if it is missing.
+
+### Completion for `claude`
+
+When [Claude Code](https://code.claude.com/docs) is installed, the `ClaudeCompletion` module completes the `claude` command, with Tab and in the suggestion list under the line (CompletionPredictor):
+
+| You type | You get |
+|---|---|
+| `claude plugin <Tab>` | subcommands, with their description |
+| `claude plugin update <Tab>` | installed plugins (`name@marketplace`) |
+| `claude plugin install form` | plugins offered by the known marketplaces |
+| `claude plugin update -<Tab>` | options not typed yet |
+| `claude plugin marketplace update <Tab>` | known marketplaces |
+
+Subcommands and options are read from `claude … --help` and cached in `%LOCALAPPDATA%\ClaudeCompletion` until Claude Code is updated, so they follow the installed version. The suggestion list shows them once the next word is started (`claude plugin up`), not right after a space.
 
 ## Updating the kit
 
@@ -89,7 +103,7 @@ After changing something on your main PC (theme colors, Terminal, VS Code settin
    pwsh -File .\update-kit.ps1
    ```
 
-   It rebuilds the VS Code theme if its sources changed (and reinstalls it), copies your VS Code settings and extension list, Windows Terminal scheme/theme/profile and PowerShell profile into the kit, then shows what changed. Options: `-ForceTheme` rebuilds the theme anyway, `-SkipTheme` skips it.
+   It rebuilds the VS Code theme if its sources changed (and reinstalls it), copies your VS Code settings and extension list, Windows Terminal scheme/theme/profile, PowerShell profile and its modules into the kit, then shows what changed. Options: `-ForceTheme` rebuilds the theme anyway, `-SkipTheme` skips it.
 3. **Push:**
 
    ```powershell
@@ -120,6 +134,7 @@ kit-wa/
 │   └── extensions.txt       extensions to install (one per line)
 ├── terminal/wa.json         Windows Terminal color scheme, window theme and profile settings
 ├── powershell/              PowerShell profile
+│   └── Modules/             modules loaded by the profile (ClaudeCompletion)
 └── theme-source/            VS Code theme sources (palette + template) and build script
 ```
 

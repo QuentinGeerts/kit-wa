@@ -16,7 +16,7 @@
 .PARAMETER WithSync          VS Code Settings Sync is on: install only the Wa theme and let
                              Settings Sync bring the settings and the other extensions.
 .PARAMETER SkipTerminal      Leave Windows Terminal alone.
-.PARAMETER SkipProfile       Do not copy the PowerShell profile.
+.PARAMETER SkipProfile       Do not copy the PowerShell profile, its modules nor CompletionPredictor.
 .PARAMETER VSCodeUserDir     VS Code settings folder (default: %APPDATA%\Code\User).
 .PARAMETER TerminalSettings  Windows Terminal settings.json (detected automatically).
 .PARAMETER ProfilePath       PowerShell profile file (default: $PROFILE).
@@ -171,12 +171,40 @@ if (-not $SkipTerminal) {
 
 # ─────────────────────────── PowerShell profile ─────────────────────────
 if (-not $SkipProfile) {
-    Write-Step 'PowerShell profile (prompt, greeting, ls colors)'
+    Write-Step 'PowerShell profile (prompt, greeting, ls colors, claude completion)'
     New-Item -ItemType Directory -Force (Split-Path -Parent $ProfilePath) | Out-Null
     Backup-File $ProfilePath
     Copy-Item -LiteralPath (Join-Path $kit 'powershell\Microsoft.PowerShell_profile.ps1') -Destination $ProfilePath -Force
     Unblock-File -LiteralPath $ProfilePath
     Write-Ok "profile copied: $ProfilePath"
+
+    # Modules loaded by the profile (ClaudeCompletion: Tab completion for the claude command)
+    $modulesDir = Join-Path (Split-Path -Parent $ProfilePath) 'Modules'
+    foreach ($m in Get-ChildItem (Join-Path $kit 'powershell\Modules') -Directory -ErrorAction SilentlyContinue) {
+        $target = Join-Path $modulesDir $m.Name
+        New-Item -ItemType Directory -Force $target | Out-Null
+        foreach ($f in Get-ChildItem -LiteralPath $m.FullName -File) {
+            $dest = Join-Path $target $f.Name
+            if ((Test-Path -LiteralPath $dest) -and
+                (Get-FileHash -LiteralPath $dest).Hash -eq (Get-FileHash -LiteralPath $f.FullName).Hash) { continue }
+            Backup-File $dest
+            Copy-Item -LiteralPath $f.FullName -Destination $dest -Force
+            Unblock-File -LiteralPath $dest
+        }
+        Write-Ok "module $($m.Name): $target"
+    }
+
+    # CompletionPredictor (Microsoft, PowerShell Gallery): Tab completions in the suggestion list
+    if (Get-Module CompletionPredictor -ListAvailable) {
+        Write-Note 'CompletionPredictor (already installed)'
+    } else {
+        try {
+            Install-Module CompletionPredictor -Repository PSGallery -Scope CurrentUser -Force -ErrorAction Stop
+            Write-Ok 'CompletionPredictor (PowerShell Gallery)'
+        } catch {
+            Write-Warning "Could not install CompletionPredictor: suggestions will only come from history. ($($_.Exception.Message))"
+        }
+    }
 }
 
 Write-Host "`n🌸 Done. Fully close VS Code and Windows Terminal, then reopen them:" -ForegroundColor Magenta

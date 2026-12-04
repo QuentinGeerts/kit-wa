@@ -8,7 +8,7 @@
        reinstalls it in VS Code and puts the .vsix in vscode\.
     2. Copies this PC's current configuration into the kit:
        VS Code settings and extensions, Windows Terminal (color scheme, window theme,
-       PowerShell profile settings) and the PowerShell profile.
+       PowerShell profile settings), the PowerShell profile and its modules.
     3. Shows what changed. Committing and pushing is left to you.
 
     Run it from PowerShell 7, in the kit folder:
@@ -112,6 +112,15 @@ if (Test-Path -LiteralPath $profilePath) {
     Write-Ok (Split-Path -Leaf $profilePath)
 } else {
     Write-Warning "Profile not found: $profilePath"
+}
+# Modules of the kit (powershell\Modules\<name>): this PC's version of each one
+$modulesDir = Join-Path (Split-Path -Parent $profilePath) 'Modules'
+foreach ($m in Get-ChildItem (Join-Path $kit 'powershell\Modules') -Directory -ErrorAction SilentlyContinue) {
+    $installed = Join-Path $modulesDir $m.Name
+    if (-not (Test-Path -LiteralPath $installed)) { Write-Warning "Module not installed on this PC: $($m.Name)"; continue }
+    Get-ChildItem -LiteralPath $installed -File | Where-Object Name -notlike '*.backup-*' |
+        Copy-Item -Destination $m.FullName -Force
+    Write-Ok "module $($m.Name)"
 }
 
 # ─────────────────────────── Summary ───────────────────────────
