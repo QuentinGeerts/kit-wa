@@ -246,7 +246,9 @@ if ($Host.Name -eq 'ConsoleHost' -and (Get-Module PSReadLine)) {
                                  Error                  = Get-Wa Shu
                              }
 
-        # Suggestions basées sur l'historique, affichées en liste (F2 pour basculer liste/en ligne)
+        # Suggestions pendant la frappe, affichées en liste sous la ligne (F2 pour basculer liste/en ligne) :
+        # l'historique, plus les complétions de Tab (sous-commandes, options, plugins…) via CompletionPredictor
+        if (Get-Module CompletionPredictor -ListAvailable) { Import-Module CompletionPredictor }
         Set-PSReadLineOption -PredictionSource HistoryAndPlugin -PredictionViewStyle ListView
     } catch { }
 
@@ -611,6 +613,19 @@ $ExecutionContext.InvokeCommand.CommandNotFoundAction = {
         $list = ($similar | ForEach-Object { "« $($c.Sync)$_$($c.Dirty) »" }) -join ' ou '
         Write-Host "  $($c.Dirty)Commande inconnue. Tu voulais dire $list ?$($c.Reset)"
     }
+}
+#endregion
+
+#region ── Complétion de claude (Tab et suggestions) ─────────────────────────────
+#   claude plug<Tab>             → plugin
+#   claude plugin <Tab>          → sous-commandes, avec leur description
+#   claude plugin update <Tab>   → plugins installés (formation@claude-skills…)
+#   claude plugin update -<Tab>  → options pas encore tapées
+# Le code est dans le module ClaudeCompletion (Documents\PowerShell\Modules) :
+# CompletionPredictor recharge les modules dans son propre espace d'exécution,
+# ce qui fait aussi apparaître ces complétions dans la liste sous la ligne.
+if (Get-Command claude -CommandType Application -ErrorAction SilentlyContinue) {
+    Import-Module ClaudeCompletion -ErrorAction SilentlyContinue
 }
 #endregion
 
